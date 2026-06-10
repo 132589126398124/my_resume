@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JAEHYANG HYUN | Double Exposure Portfolio</title>
+    <meta name="description" content="정밀 기계 보전과 가격 데이터 Ops의 전문성, 그리고 프레임 속에 빛을 기록하는 필름 사진가 JAEHYANG HYUN의 인터랙티브 포트폴리오 이력서입니다." />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@200;300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body class="office-mode">
+    
+    <!-- 1. Viewfinder Hero Overlay -->
+    <section id="viewfinder-hero">
+      <div class="viewfinder-overlay"></div>
+      <div class="viewfinder-lens-ring">
+        <div class="lens-marking text-top">50mm F/1.4</div>
+        <div class="lens-marking text-bottom">ISO 400</div>
+        <div class="viewfinder-bracket-tl"></div>
+        <div class="viewfinder-bracket-tr"></div>
+        <div class="viewfinder-bracket-bl"></div>
+        <div class="viewfinder-bracket-br"></div>
+        <div class="viewfinder-center-dot"></div>
+      </div>
+      <div class="viewfinder-info">
+        <h1 class="hero-title">DOUBLE EXPOSURE</h1>
+        <p class="hero-subtitle">JAEHYANG HYUN | 정밀 기계 보전과 가격 데이터 Ops, 그리고 찰나의 순간을 영원히 정착시키는 필름 사진가</p>
+        <button id="hero-shutter-trigger" class="pulse-button">
+          <i class="fa-solid fa-camera"></i> Press Shutter to Focus
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Main Content Wrapper (Horizontal Scroll) -->
+    <main id="main-app" class="hidden">
+      <!-- Top Fixed Control Bar -->
+      <header id="app-header">
+        <div class="logo">DOUBLE EXPOSURE</div>
+        <div class="controls">
+          <button id="sound-toggle" title="Sound On/Off" class="control-btn">
+            <i class="fa-solid fa-volume-xmark"></i>
+          </button>
+          <div class="theme-switch-container">
+            <span class="mode-label office-label active">OFFICE LIGHT</span>
+            <button id="mode-shutter-toggle" class="shutter-dial" aria-label="Toggle Theme">
+              <span class="dial-face">
+                <span class="dial-marker"></span>
+              </span>
+            </button>
+            <span class="mode-label darkroom-label">DARKROOM</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Horizontal Film Strip -->
+      <div class="film-strip-container">
+        <div class="film-strip">
+          <div class="film-edge-track top-track"></div>
+          <div class="film-edge-track bottom-track"></div>
+          
+          <!-- Frame 1: Cover & Intro -->
+          <section id="frame-intro" class="film-frame">
+            <div class="frame-index">01</div>
+            <div class="film-frame-number">▲ 24</div>
+            <div class="frame-content">
+              <div class="intro-grid">
+                <div class="intro-text-panel">
+                  <h2 class="section-title text-reveal">JAEHYANG HYUN</h2>
+                  <p class="intro-description">
+                    발전소와 제조 공장의 복잡하고 거대한 정밀 설비를 다루던 세밀한 손끝으로, 이커머스 시장의 무수한 상품 속에서 경쟁 우위를 확보하기 위한 최적의 가격 데이터를 정밀하게 조율합니다. 보이지 않는 기계의 미세한 결함을 선제적으로 잡아내고 마진과 비용의 최적 균형을 설계하는 과정은, 뷰파인더 너머로 최상의 노출과 구도를 집요하게 포착해 내는 필름 사진가의 시선과 일맥상통합니다.
+                  </p>
+                  <p class="intro-description secondary">
+                    신고리 원자력 발전소의 통제 구역 내 핵연료 정비부터 생산 라인의 가동 효율 극대화를 위한 예방 보전, 그리고 실시간 가격 데이터 검토에 이르기까지 제 모든 커리어는 '안정성'과 '정밀함'이라는 키워드로 요약됩니다. 철저한 관찰을 통해 잠재된 리스크를 파악하고, 수선비 원가를 획기적으로 절감하며, 시시각각 변화하는 환경에 신속하고 정확하게 대응해 왔습니다.
+                  </p>
+                  <div class="scroll-indicator">
+                    <span>Scroll Right to Advance</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </div>
+                </div>
+                <div class="intro-graphic-panel">
+                  <div class="film-magazine-container">
+                    <div class="film-magazine">
+                      <div class="magazine-spindle"></div>
+                      <div class="magazine-body">
+                        <span class="magazine-brand">KODAK</span>
+                        <span class="magazine-iso">ISO 400</span>
+                      </div>
+                      <div class="magazine-leader"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Frame 2: Career Snapshot -->
+          <section id="frame-career" class="film-frame">
+            <div class="frame-index">02</div>
+            <div class="film-frame-number">▲ 25</div>
+            <div class="frame-content">
+              <h2 class="section-title">Career Snapshot</h2>
+              <div class="timeline-container">
+                <div class="timeline-item">
+                  <div class="timeline-date">2025 - 현재</div>
+                  <div class="timeline-body">
+                    <h3>Rocket Growth Pricing Ops.</h3>
+                    <h4 class="company-name">Coupang Inc.</h4>
+                    <p class="job-summary">
+                      Coupang 로켓그로스 제품군의 독보적인 가격 경쟁력을 다각도로 검토하고, 판매 기회를 극대화하기 위해 실시간 가격 동향을 모니터링하여 최적의 판가를 도출하는 업무를 수행하고 있습니다.
+                    </p>
+                    <ul class="job-bullet">
+                      <li>국내 이커머스 채널 및 타 경쟁사 제품의 실시간 판가 추이를 집요하게 비교·분석하여 최적의 제품 가격 경쟁력 확보</li>
+                      <li>대규모 상품 매칭 데이터를 기반으로 마진율을 검증하고, 오작동 리스크를 선제 차단하여 매출 및 영업이익 기회 극대화</li>
+                      <li>가격 데이터 내 정합성을 정밀 검증하고 정기 시장 분석 리포트를 발행하여 데이터 기반의 신속한 의사결정 프로세스 지원</li>
+                    </ul>
+                  </div>
+                </div>
+                
+                <div class="timeline-item">
+                  <div class="timeline-date">2024 - 2025</div>
+                  <div class="timeline-body">
+                    <h3>Technician</h3>
+                    <h4 class="company-name">CJ Seafood</h4>
+                    <p class="job-summary">
+                      사내 식품 생산 설비의 예방 보전(PM) 및 사후 정비(BM)를 전담하며, 기계적 결함을 근본적으로 개선하여 설비 다운타임을 최소화하고 예산 절감을 실현했습니다.
+                    </p>
+                    <ul class="job-bullet">
+                      <li>신설 간식어묵 생산 라인 구축 중 발생한 치명적인 기계적 설계 결함을 사전에 포착, 외주 없이 사내 자체 기술력으로 직접 개선 완료</li>
+                      <li>종합적인 정비 진단 및 최적화 예방 보전 활동 다각화를 통해 연간 설비 수선비의 15%에 달하는 획기적인 원가 절감 성공</li>
+                      <li>생산 가동 중 발생한 돌발 설비 고장 상황에 대한 신속하고 정확한 긴급 정비 대응으로 가동율 보전 공로를 인정받아 사내 표창 수상</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-date">2023 - 2025</div>
+                  <div class="timeline-body">
+                    <h3>Technician</h3>
+                    <h4 class="company-name">Kepco KPS(한전KPS)</h4>
+                    <p class="job-summary">
+                      원자력 및 복합화력 발전소의 계획예방정비(Overhaul) 정비 공사에서 핵심 대형 기계 설비 계통의 정밀 분해·조립 및 진단 업무를 성공적으로 완수했습니다.
+                    </p>
+                    <ul class="job-bullet">
+                      <li>고리원자력본부 신고리 1호기 오버홀 시 핵연료팀에 참여하여 격납건물(Containment Vessel) 내 핵연료 인출 및 파손 핵연료 정밀 수리 작업 시 FME(이물질 유입 방지) 지도요원 및 정비 보조 수행</li>
+                      <li>서울발전본부(당인리) 2호기 오버홀 공사 시 오일 시스템(Oil System)팀에 배치되어 윤활 계통 및 제어유 장치의 정밀 분해·점검·정비 수행</li>
+                      <li>분당발전본부 1호기 Steam Turbine 오버홀 공사 시 펌프(Pump)팀 일원으로 참여하여 핵심 회전 기기 및 대형 펌프 계통의 정밀 공차 조정 및 복구 완수</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Frame 3: Skills / Aperture -->
+          <section id="frame-skills" class="film-frame">
+            <div class="frame-index">03</div>
+            <div class="film-frame-number">▲ 26</div>
+            <div class="frame-content">
+              <h2 class="section-title">Core Skills</h2>
+              <div class="skills-grid">
+                <div class="aperture-visualizer-container">
+                  <div class="aperture-dial">
+                    <!-- SVG Aperture Blades -->
+                    <svg viewBox="0 0 200 200" class="aperture-svg">
+                      <circle cx="100" cy="100" r="90" class="dial-outer" />
+                      <g class="blades-group">
+                        <path d="M100 10 L190 100 L160 140 Z" class="blade" />
+                        <path d="M190 100 L100 190 L60 160 Z" class="blade" />
+                        <path d="M100 190 L10 100 L40 60 Z" class="blade" />
+                        <path d="M10 100 L100 10 L140 40 Z" class="blade" />
+                      </g>
+                      <circle cx="100" cy="100" r="50" class="aperture-opening" />
+                    </svg>
+                    <div class="aperture-value-display">
+                      <span class="f-stop">f / 1.8</span>
+                      <span class="depth-desc">Shallow Focus</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="skills-chart-panel">
+                  <div class="skill-group">
+                    <div class="skill-info">
+                      <span class="skill-name">기계 설비 정비 & 오버홀 (Overhaul)</span>
+                      <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="skill-bar-outer"><div class="skill-bar-inner" style="--percent: 85%;"></div></div>
+                  </div>
+                  <div class="skill-group">
+                    <div class="skill-info">
+                      <span class="skill-name">Programming (Python) & Vibe Coding</span>
+                      <span class="skill-percentage">70%</span>
+                    </div>
+                    <div class="skill-bar-outer"><div class="skill-bar-inner" style="--percent: 70%;"></div></div>
+                  </div>
+                  <div class="skill-group">
+                    <div class="skill-info">
+                      <span class="skill-name">Adobe Premiere Pro & 영상 편집</span>
+                      <span class="skill-percentage">66%</span>
+                    </div>
+                    <div class="skill-bar-outer"><div class="skill-bar-inner" style="--percent: 66%;"></div></div>
+                  </div>
+                  <div class="skill-group">
+                    <div class="skill-info">
+                      <span class="skill-name">English (TOEIC 820)</span>
+                      <span class="skill-percentage">75%</span>
+                    </div>
+                    <div class="skill-bar-outer"><div class="skill-bar-inner" style="--percent: 75%;"></div></div>
+                  </div>
+                  <div class="skill-group">
+                    <div class="skill-info">
+                      <span class="skill-name">Japanese (JLPT N2)</span>
+                      <span class="skill-percentage">65%</span>
+                    </div>
+                    <div class="skill-bar-outer"><div class="skill-bar-inner" style="--percent: 65%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Frame 4: Film Gallery Part 1 -->
+          <section id="frame-gallery-1" class="film-frame">
+            <div class="frame-index">04</div>
+            <div class="film-frame-number">▲ 27</div>
+            <div class="frame-content">
+              <h2 class="section-title">Film Composition I</h2>
+              
+              <div class="gallery-container">
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/bw_1.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/bw_2.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/bw_3.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/bw_4.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/bw_5.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/bw_6.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Frame 5: Film Gallery Part 2 -->
+          <section id="frame-gallery-2" class="film-frame">
+            <div class="frame-index">05</div>
+            <div class="film-frame-number">▲ 27A</div>
+            <div class="frame-content">
+              <h2 class="section-title">Film Composition II</h2>
+              
+              <div class="gallery-container">
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/color_1.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/color_2.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/color_3.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/color_4.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/color_5.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+                <div class="gallery-photo-item">
+                  <div class="photo-paper">
+                    <div class="photo-clip"></div>
+                    <div class="photo-wrapper">
+                      <img src="/src/assets/images/color_6.jpg" alt="Film Photo" class="film-photo" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Frame 6: Lab & Contact -->
+          <section id="frame-contact" class="film-frame">
+            <div class="frame-index">06</div>
+            <div class="film-frame-number">▲ 28</div>
+            <div class="frame-content" style="align-items: center;">
+              <div class="info-card">
+                <div class="info-card-header">
+                  <div class="barcode"></div>
+                </div>
+                <div class="info-card-body">
+                  <div class="receipt-row">
+                    <span class="label">OPERATOR:</span>
+                    <span class="value">JAEHYANG HYUN</span>
+                  </div>
+                  <div class="receipt-row">
+                    <span class="label">LAB LOCATION:</span>
+                    <span class="value">SEOUL, KOREA</span>
+                  </div>
+                  <div class="receipt-row">
+                    <span class="label">EMAIL:</span>
+                    <span class="value">hyunjaehyang@gmail.com</span>
+                  </div>
+                  <div class="receipt-row">
+                    <span class="label">CONTACT:</span>
+                    <span class="value">010-2840-5598</span>
+                  </div>
+                </div>
+                <div class="info-card-footer">
+                  <a href="#" class="download-pdf-btn">
+                    <i class="fa-solid fa-file-pdf"></i> Download PDF Resume
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button id="nav-arrow-left" class="nav-arrow hidden" aria-label="Previous Frame">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button id="nav-arrow-right" class="nav-arrow" aria-label="Next Frame">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <!-- Bottom Pagination Dots -->
+      <nav class="film-pagination">
+        <button class="pagination-dot active" data-index="0" aria-label="Go to Frame 1">01</button>
+        <button class="pagination-dot" data-index="1" aria-label="Go to Frame 2">02</button>
+        <button class="pagination-dot" data-index="2" aria-label="Go to Frame 3">03</button>
+        <button class="pagination-dot" data-index="3" aria-label="Go to Frame 4">04</button>
+        <button class="pagination-dot" data-index="4" aria-label="Go to Frame 5">05</button>
+        <button class="pagination-dot" data-index="5" aria-label="Go to Frame 6">06</button>
+      </nav>
+    </main>
+
+    <!-- 3. Camera Shutter Curtain for Transitions -->
+    <div id="shutter-curtain">
+      <div class="shutter-blade-1"></div>
+      <div class="shutter-blade-2"></div>
+      <div class="shutter-blade-3"></div>
+      <div class="shutter-blade-4"></div>
+      <div class="shutter-blade-5"></div>
+      <div class="shutter-blade-6"></div>
+    </div>
+
+    <!-- 4. Photo Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden">
+      <div class="lightbox-close">&times;</div>
+      <img id="lightbox-img" src="" alt="Lightbox View" />
+      <div id="lightbox-caption"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

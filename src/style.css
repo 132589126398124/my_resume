@@ -1,0 +1,1468 @@
+/* ==========================================================================
+   DESIGN SYSTEM & THEME TOKENS
+   ========================================================================== */
+:root {
+  --font-display: 'Syne', 'Outfit', 'Noto Sans KR', sans-serif;
+  --font-body: 'Outfit', 'Noto Sans KR', sans-serif;
+  
+  /* Transition durations */
+  --transition-fast: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-medium: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+  --transition-slow: 1.2s cubic-bezier(0.86, 0, 0.07, 1);
+  
+  --shutter-speed: 0.6s;
+}
+
+/* Office Light Mode (Default) */
+body.office-mode {
+  --bg-color: #f8fafc;
+  --text-color: #0f172a;
+  --text-secondary: #475569;
+  --accent-color: #2563eb; /* Pro Blue */
+  --accent-rgb: 37, 99, 235;
+  --card-bg: #ffffff;
+  --border-color: #cbd5e1;
+  --hdr-bg: rgba(248, 250, 252, 0.85);
+  --film-bg: #e2e8f0;
+  
+  /* Graphics */
+  --magazine-bg: #1e293b;
+  --magazine-brand: #f59e0b;
+
+  /* Film Edge Tracks */
+  --film-base-color: rgba(226, 232, 240, 0.45);
+  --sprocket-svg-top: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='40'><rect x='12' y='14' width='16' height='12' rx='3' fill='%23f8fafc'/><rect x='52' y='14' width='16' height='12' rx='3' fill='%23f8fafc'/><rect x='92' y='14' width='16' height='12' rx='3' fill='%23f8fafc'/><rect x='132' y='14' width='16' height='12' rx='3' fill='%23f8fafc'/><text x='25' y='11' font-family='monospace' font-size='8' fill='%23475569' font-weight='bold'>KODAK PORTRA 400</text><text x='105' y='11' font-family='monospace' font-size='8' fill='%23475569' font-weight='bold'>SAFETY FILM</text></svg>");
+  --sprocket-svg-bottom: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect x='12' y='14' width='16' height='12' rx='3' fill='%23f8fafc'/></svg>");
+}
+
+/* Darkroom Mode */
+body.darkroom-mode {
+  --bg-color: #0a0a0d;
+  --text-color: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-color: #ef4444; /* Safe-light Red */
+  --accent-rgb: 239, 68, 68;
+  --card-bg: #111116;
+  --border-color: #1e293b;
+  --hdr-bg: rgba(10, 10, 13, 0.85);
+  --film-bg: #030712;
+
+  /* Graphics */
+  --magazine-bg: #ef4444;
+  --magazine-brand: #ffffff;
+
+  /* Film Edge Tracks */
+  --film-base-color: rgba(170, 80, 30, 0.8); /* Developed color negative base */
+  --sprocket-svg-top: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='40'><rect x='12' y='14' width='16' height='12' rx='3' fill='%230a0a0d'/><rect x='52' y='14' width='16' height='12' rx='3' fill='%230a0a0d'/><rect x='92' y='14' width='16' height='12' rx='3' fill='%230a0a0d'/><rect x='132' y='14' width='16' height='12' rx='3' fill='%230a0a0d'/><text x='25' y='11' font-family='monospace' font-size='8' fill='%23ffb142' font-weight='bold'>KODAK PORTRA 400</text><text x='105' y='11' font-family='monospace' font-size='8' fill='%23ffb142' font-weight='bold'>SAFETY FILM</text></svg>");
+  --sprocket-svg-bottom: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect x='12' y='14' width='16' height='12' rx='3' fill='%230a0a0d'/></svg>");
+}
+
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-body);
+  overflow: hidden;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. VIEWFINDER HERO OVERLAY
+   ========================================================================== */
+#viewfinder-hero {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+  color: #fff;
+  transition: transform var(--transition-slow), opacity var(--transition-slow);
+}
+
+#viewfinder-hero.shutter-released {
+  transform: scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.viewfinder-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 35%, rgba(0, 0, 0, 0.85) 90%);
+  z-index: 1;
+}
+
+.viewfinder-lens-ring {
+  position: relative;
+  width: 480px;
+  height: 480px;
+  max-width: 90vw;
+  max-height: 90vw;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  transition: transform 0.1s ease-out; /* Smooth tracking */
+}
+
+.lens-marking {
+  position: absolute;
+  font-size: 0.8rem;
+  letter-spacing: 0.2rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: var(--font-body);
+}
+
+.lens-marking.text-top {
+  top: 20px;
+}
+
+.lens-marking.text-bottom {
+  bottom: 20px;
+}
+
+/* Viewfinder Focus Bracket Corner Markers */
+[class^="viewfinder-bracket-"] {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  transition: border-color var(--transition-fast);
+}
+
+.viewfinder-lens-ring:hover [class^="viewfinder-bracket-"] {
+  border-color: #ef4444; /* Focus lock indicator red */
+}
+
+.viewfinder-bracket-tl { top: 120px; left: 120px; border-right: none; border-bottom: none; }
+.viewfinder-bracket-tr { top: 120px; right: 120px; border-left: none; border-bottom: none; }
+.viewfinder-bracket-bl { bottom: 120px; left: 120px; border-right: none; border-top: none; }
+.viewfinder-bracket-br { bottom: 120px; right: 120px; border-left: none; border-top: none; }
+
+.viewfinder-center-dot {
+  width: 8px;
+  height: 8px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+}
+
+.viewfinder-lens-ring:hover .viewfinder-center-dot {
+  background-color: #ef4444;
+  border-color: #ef4444;
+}
+
+.viewfinder-info {
+  position: absolute;
+  bottom: 12%;
+  text-align: center;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: 0.4rem;
+  margin-bottom: 10px;
+  background: linear-gradient(to right, #fff, #999);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 0.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 30px;
+}
+
+.pulse-button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 12px 30px;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  letter-spacing: 0.15rem;
+  border-radius: 30px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all var(--transition-fast);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+.pulse-button:hover {
+  background-color: #fff;
+  color: #000;
+  border-color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   2. MAIN APPLICATION CONTENT
+   ========================================================================== */
+#main-app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  animation: fadeIn var(--transition-slow) forwards 0.2s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Top Navigation & Settings Control Bar */
+#app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 50px;
+  z-index: 50;
+  background-color: var(--hdr-bg);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-slow), border-color var(--transition-slow);
+}
+
+#app-header .logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.2rem;
+  font-size: 1.2rem;
+}
+
+#app-header .controls {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.control-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.control-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  background-color: rgba(var(--accent-rgb), 0.05);
+}
+
+/* Theme Switch Knob */
+.theme-switch-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mode-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08rem;
+  opacity: 0.4;
+  transition: opacity var(--transition-fast);
+}
+
+.mode-label.active {
+  opacity: 1;
+  color: var(--accent-color);
+}
+
+/* Knurled Rotating Shutter Dial Theme Switch */
+.shutter-dial {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle, #e2e8f0 40%, #cbd5e1 70%, #94a3b8 100%);
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  cursor: pointer;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), 0 3px 6px rgba(0, 0, 0, 0.16);
+  transition: transform var(--transition-medium), border-color var(--transition-medium), background var(--transition-slow);
+}
+
+body.darkroom-mode .shutter-dial {
+  background: radial-gradient(circle, #2a1b1b 40%, #1e1111 70%, #0c0505 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 68, 68, 0.2), 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.dial-face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 2px;
+  transition: background-color var(--transition-slow), border-color var(--transition-slow);
+}
+
+.dial-marker {
+  width: 3px;
+  height: 8px;
+  background-color: var(--accent-color);
+  border-radius: 2px;
+  transition: background-color var(--transition-slow);
+}
+
+body.office-mode .shutter-dial {
+  transform: rotate(-45deg);
+}
+
+body.darkroom-mode .shutter-dial {
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   3. HORIZONTAL FILM STRIP SCROLL LAYOUT
+   ========================================================================== */
+.film-strip-container {
+  flex: 1;
+  width: 100vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE */
+  cursor: grab;
+}
+
+.film-strip-container::-webkit-scrollbar {
+  display: none; /* Safari / Chrome */
+}
+
+.film-strip-container.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.film-strip-container.dragging * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* Floating Navigation Arrows */
+.nav-arrow {
+  position: fixed;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.nav-arrow:hover {
+  background: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.3);
+}
+
+.nav-arrow.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.9);
+}
+
+#nav-arrow-left {
+  left: 20px;
+}
+
+#nav-arrow-right {
+  right: 20px;
+}
+
+/* Film Frame Pagination */
+.film-pagination {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 100;
+  background: rgba(var(--card-bg), 0.55);
+  backdrop-filter: blur(15px);
+  padding: 6px 12px;
+  border-radius: 30px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: background-color var(--transition-slow), border-color var(--transition-slow);
+}
+
+.pagination-dot {
+  background: none;
+  border: none;
+  font-family: monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all var(--transition-fast);
+}
+
+.pagination-dot:hover {
+  color: var(--accent-color);
+  background-color: rgba(var(--accent-rgb), 0.05);
+}
+
+.pagination-dot.active {
+  color: #fff;
+  background-color: var(--accent-color);
+  box-shadow: 0 3px 8px rgba(var(--accent-rgb), 0.35);
+}
+
+/* Hide on mobile viewport fallback */
+@media (max-width: 768px) {
+  .nav-arrow,
+  .film-pagination {
+    display: none !important;
+  }
+}
+
+.film-strip {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  position: relative; /* Contain absolute edge tracks */
+}
+
+.film-frame {
+  width: 100vw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+  position: relative;
+  padding: 110px 80px 60px 80px; /* Offset top/bottom film edge tracks */
+  background-color: var(--bg-color);
+  transition: background-color var(--transition-slow);
+}
+
+/* Horizontal Film Edge Tracks */
+.film-edge-track {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  pointer-events: none;
+  z-index: 10;
+  transition: background-color var(--transition-slow), border-color var(--transition-slow);
+}
+
+.film-edge-track.top-track {
+  top: 70px; /* Positioned right below the fixed header */
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--film-base-color);
+  background-image: var(--sprocket-svg-top);
+  background-repeat: repeat-x;
+  background-size: 160px 40px;
+}
+
+.film-edge-track.bottom-track {
+  bottom: 0;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--film-base-color);
+  background-image: var(--sprocket-svg-bottom);
+  background-repeat: repeat-x;
+  background-size: 40px 40px;
+}
+
+/* Sequential Frame Numbers overlayed in track */
+.film-frame-number {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--text-secondary);
+  z-index: 12;
+  letter-spacing: 0.1rem;
+  transition: color var(--transition-slow);
+}
+
+body.darkroom-mode .film-frame-number {
+  color: #ff9f43; /* Bright yellow-orange edge markings */
+}
+
+.frame-index {
+  position: absolute;
+  top: 110px;
+  left: 80px;
+  font-family: var(--font-display);
+  font-size: 6rem;
+  font-weight: 900;
+  opacity: 0.05;
+  line-height: 1;
+  pointer-events: none;
+  transition: opacity var(--transition-slow);
+}
+
+body.darkroom-mode .frame-index {
+  opacity: 0.15;
+  color: var(--accent-color);
+}
+
+.frame-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: -0.05rem;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   FRAME 1: INTRODUCTION & CONCEPT
+   ========================================================================== */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.intro-description {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.intro-description.secondary {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.scroll-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-top: 40px;
+}
+
+.scroll-indicator i {
+  animation: bounceRight 1.5s infinite;
+}
+
+@keyframes bounceRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+
+/* CSS Film Magazine Graphic */
+.intro-graphic-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.film-magazine-container {
+  perspective: 1000px;
+}
+
+.film-magazine {
+  position: relative;
+  width: 180px;
+  height: 250px;
+  background-color: var(--magazine-bg);
+  border-radius: 10px;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px 20px;
+  transition: all var(--transition-slow);
+}
+
+.magazine-spindle {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 10px;
+  background-color: var(--border-color);
+  border-radius: 3px 3px 0 0;
+}
+
+.magazine-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.magazine-brand {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 0.15rem;
+  color: var(--magazine-brand);
+}
+
+.magazine-iso {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05rem;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.magazine-leader {
+  position: absolute;
+  right: -80px;
+  top: 50px;
+  width: 80px;
+  height: 120px;
+  background-color: #2b2b2b;
+  border: 1px dashed var(--border-color);
+  border-radius: 0 15px 15px 0;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 100%);
+  box-shadow: 10px 5px 15px rgba(0,0,0,0.1);
+  z-index: -1;
+}
+
+/* ==========================================================================
+   FRAME 2: CAREER TIMELINE
+   ========================================================================== */
+.timeline-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.timeline-item {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  padding: 35px;
+  transition: all var(--transition-medium);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.timeline-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  box-shadow: 0 12px 30px rgba(var(--accent-rgb), 0.06);
+}
+
+.timeline-date {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--accent-color);
+  letter-spacing: 0.08rem;
+  margin-bottom: 15px;
+}
+
+.timeline-item h3 {
+  font-size: 1.4rem;
+  margin-bottom: 5px;
+}
+
+.company-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.job-summary {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.job-bullet {
+  list-style: none;
+}
+
+.job-bullet li {
+  font-size: 0.9rem;
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 10px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.job-bullet li::before {
+  content: '▪';
+  position: absolute;
+  left: 0;
+  color: var(--accent-color);
+}
+
+/* ==========================================================================
+   FRAME 3: SKILLS & APERTURE GRAPHICS
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.aperture-visualizer-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.aperture-dial {
+  position: relative;
+  width: 250px;
+  height: 250px;
+}
+
+.aperture-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(0deg);
+  transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dial-outer {
+  fill: none;
+  stroke: var(--text-color);
+  stroke-width: 3;
+  transition: stroke var(--transition-slow);
+}
+
+.blade {
+  fill: var(--text-color);
+  fill-opacity: 0.1;
+  stroke: var(--text-color);
+  stroke-width: 1;
+  transition: fill var(--transition-slow), stroke var(--transition-slow);
+}
+
+body.darkroom-mode .blade {
+  fill-opacity: 0.25;
+}
+
+.aperture-opening {
+  fill: var(--bg-color);
+  stroke: var(--text-color);
+  stroke-width: 2;
+  transition: r 1.5s cubic-bezier(0.2, 0.8, 0.2, 1), fill var(--transition-slow), stroke var(--transition-slow);
+}
+
+.aperture-value-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.f-stop {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.05rem;
+}
+
+.depth-desc {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  color: var(--text-secondary);
+}
+
+.skills-chart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.skill-bar-outer {
+  width: 100%;
+  height: 8px;
+  background-color: var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: background-color var(--transition-slow);
+}
+
+.skill-bar-inner {
+  width: 0; /* Animated in JS */
+  height: 100%;
+  background-color: var(--accent-color);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4);
+  transition: width 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* ==========================================================================
+   FRAME 4: FILM COMPOSITION (PHOTO GALLERY)
+   ========================================================================== */
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  width: 100%;
+}
+
+.gallery-photo-item {
+  perspective: 1000px;
+}
+
+.photo-paper {
+  background-color: #faf9f6; /* Off-white photo paper */
+  border: 1px solid #d4d0c8;
+  padding: 15px 15px 45px 15px; /* Wide bottom border like instant film */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  position: relative;
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+  cursor: pointer;
+}
+
+body.darkroom-mode .photo-paper {
+  background-color: #121215;
+  border-color: #26262b;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-photo-item:hover .photo-paper {
+  transform: translateY(-10px) rotate(1deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+body.darkroom-mode .gallery-photo-item:hover .photo-paper {
+  box-shadow: 0 20px 40px rgba(239, 68, 68, 0.1); /* Red glow in darkroom */
+  border-color: var(--accent-color);
+}
+
+/* Wooden Clothes Clip hanging simulation */
+.photo-clip {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 30px;
+  background-color: #d7ccc8;
+  border: 1px solid #bcaaa4;
+  border-radius: 2px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+  z-index: 10;
+  transition: background-color var(--transition-slow);
+}
+
+body.darkroom-mode .photo-clip {
+  background-color: #3e2723;
+  border-color: #1b0000;
+}
+
+.photo-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #000;
+  overflow: hidden;
+}
+
+.film-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-medium), filter 2.5s ease-out;
+}
+
+.gallery-photo-item:hover .film-photo {
+  transform: scale(1.03);
+}
+
+/* CHEMICAL AMBIENT OVERLAY (Darkroom Development Effect) */
+.chemical-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(239, 68, 68, 0.25); /* Safelight red cast */
+  mix-blend-mode: color-burn;
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Visual states for photography development simulation */
+body.darkroom-mode .chemical-overlay {
+  opacity: 1;
+}
+
+body.darkroom-mode .film-photo {
+  filter: none;
+  opacity: 1;
+}
+
+body.darkroom-mode .gallery-photo-item:hover .film-photo {
+  filter: none;
+  opacity: 1;
+}
+
+
+/* ==========================================================================
+   FRAME 5: CONTACT & ENVELOPE DESIGN
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+}
+
+.contact-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* Mail Envelope Styling */
+.film-envelope-form {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 30px;
+  transition: border-color var(--transition-medium), background-color var(--transition-slow);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group textarea {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-color);
+  transition: all var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
+}
+
+.submit-envelope-btn {
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 25px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.submit-envelope-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Vintage Receipt Receipt Design */
+.contact-info-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.info-card {
+  width: 100%;
+  max-width: 350px;
+  background-color: #fffaf0; /* Warm vintage paper */
+  color: #2c2520;
+  border: 1px solid #d7ccc8;
+  padding: 30px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  font-family: monospace;
+  position: relative;
+}
+
+body.darkroom-mode .info-card {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.info-card-header {
+  border-bottom: 2px dashed #bcaaa4;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.info-card-header h3 {
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.1rem;
+  text-align: center;
+}
+
+.barcode {
+  width: 100%;
+  height: 40px;
+  background-color: #2c2520;
+  margin-top: 15px;
+  /* Simulating barcode using repeating linear gradient */
+  background: repeating-linear-gradient(
+    90deg,
+    #2c2520,
+    #2c2520 2px,
+    transparent 2px,
+    transparent 6px,
+    #2c2520 6px,
+    #2c2520 10px,
+    transparent 10px,
+    transparent 12px
+  );
+  opacity: 0.85;
+}
+
+.info-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.receipt-row .label {
+  font-weight: bold;
+}
+
+.info-card-footer {
+  border-top: 2px dashed #bcaaa4;
+  padding-top: 25px;
+  text-align: center;
+}
+
+.download-pdf-btn {
+  background-color: #2c2520;
+  color: #fffaf0;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+}
+
+.download-pdf-btn:hover {
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+/* ==========================================================================
+   4. CAMERA SHUTTER CURTAIN FOR THEME TRANSITION
+   ========================================================================== */
+#shutter-curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 900;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 6 Blades layout for mechanical lens shutter look */
+[class^="shutter-blade-"] {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  background-color: #121214;
+  transition: transform var(--shutter-speed) cubic-bezier(0.85, 0, 0.15, 1);
+  transform: scale(0);
+}
+
+/* Using clip-path polygons for 6 rotating interlocking blades */
+.shutter-blade-1 {
+  clip-path: polygon(50% 50%, 0 0, 100% 0);
+  transform: rotate(0deg) scale(0) translate(0, -100%);
+  transform-origin: 50% 50%;
+}
+.shutter-blade-2 {
+  clip-path: polygon(50% 50%, 100% 0, 100% 100%);
+  transform: rotate(60deg) scale(0) translate(100%, 0);
+  transform-origin: 50% 50%;
+}
+.shutter-blade-3 {
+  clip-path: polygon(50% 50%, 100% 100%, 0 100%);
+  transform: rotate(120deg) scale(0) translate(0, 100%);
+  transform-origin: 50% 50%;
+}
+.shutter-blade-4 {
+  clip-path: polygon(50% 50%, 0 100%, 0 0);
+  transform: rotate(180deg) scale(0) translate(-100%, 0);
+  transform-origin: 50% 50%;
+}
+.shutter-blade-5 {
+  clip-path: polygon(50% 50%, 0 0, 50% 100%);
+  transform: rotate(240deg) scale(0) translate(-50%, 50%);
+  transform-origin: 50% 50%;
+}
+.shutter-blade-6 {
+  clip-path: polygon(50% 50%, 100% 0, 50% 100%);
+  transform: rotate(300deg) scale(0) translate(50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+/* Shutter Snapping action class */
+#shutter-curtain.snapping [class^="shutter-blade-"] {
+  transform: scale(1.1) rotate(30deg) translate(0, 0);
+}
+
+/* ==========================================================================
+   5. PHOTO LIGHTBOX MODAL
+   ========================================================================== */
+#lightbox-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-medium);
+}
+
+#lightbox-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#lightbox-img {
+  max-width: 85%;
+  max-height: 75vh;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: scale(0.95);
+  transition: transform var(--transition-medium);
+}
+
+#lightbox-modal.active #lightbox-img {
+  transform: scale(1);
+}
+
+#lightbox-caption {
+  color: #fff;
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 40px;
+  right: 50px;
+  color: #fff;
+  font-size: 3rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.lightbox-close:hover {
+  color: var(--accent-color);
+}
+
+/* ==========================================================================
+   6. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .intro-graphic-panel {
+    display: none;
+  }
+  
+  .timeline-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .gallery-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+  
+  .contact-info-panel {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    overflow-y: auto; /* Fallback to standard vertical scroll for mobile */
+  }
+  
+  #main-app {
+    height: auto;
+  }
+  
+  .film-strip-container {
+    width: 100vw;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+  
+  .film-strip {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+  }
+  
+  .film-frame {
+    width: 100vw;
+    height: auto;
+    min-height: 100vh;
+    padding: 100px 30px 60px 30px;
+    scroll-snap-align: none;
+  }
+  
+  .film-frame::before {
+    top: 0;
+    left: 20px;
+    width: auto;
+    height: 12px;
+    background-image: radial-gradient(circle, var(--film-bg) 40%, transparent 45%);
+    background-size: 24px 12px;
+    background-repeat: repeat-x;
+  }
+  
+  .frame-index {
+    top: 85px;
+    left: 30px;
+    font-size: 4rem;
+  }
+  
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .viewfinder-lens-ring {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .viewfinder-bracket-tl { top: 80px; left: 80px; }
+  .viewfinder-bracket-tr { top: 80px; right: 80px; }
+  .viewfinder-bracket-bl { bottom: 80px; left: 80px; }
+  .viewfinder-bracket-br { bottom: 80px; right: 80px; }
+
+  #app-header {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
